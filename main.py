@@ -1,39 +1,47 @@
-from collections import defaultdict
+# A Python program to demonstrate the adjacency
+# list representation of the graph
+
+# A class to represent the adjacency list of the node
+class AdjNode:
+    def __init__(self, data):
+        self.vertex = data
+        self.next = None
 
 class Graph:
-    def __init__(self):
-        self.graph = defaultdict(list)
+    def __init__(self, vertices):
+        self.V = vertices
+        self.graph = [None] * self.V
 
-    def add_edge(self, u, v):
-        self.graph[u].append(v)
+    # Function to add an edge in an undirected graph
+    def add_edge(self, src, dest):
+        # Add dest to src's list
+        node = AdjNode(dest)
+        node.next = self.graph[src]
+        self.graph[src] = node
 
-    def bfs(self, start):
-        visited = [False] * (max(self.graph) + 1)
-        queue = []
+        # Add src to dest's list (undirected graph)
+        node = AdjNode(src)
+        node.next = self.graph[dest]
+        self.graph[dest] = node
 
-        queue.append(start)
-        visited[start] = True
+    # Function to print the graph
+    def print_graph(self):
+        for i in range(self.V):
+            print("Adjacency list of vertex {}:\n head".format(i), end="")
+            temp = self.graph[i]
+            while temp:
+                print(" -> {}".format(temp.vertex), end="")
+                temp = temp.next
+            print("\n")
 
-        while queue:
-            node = queue.pop(0)
-            print(node, end=' ')
+# Driver code (to show output)
+g = Graph(5)
+g.add_edge(0, 1)
+g.add_edge(0, 4)
+g.add_edge(1, 2)
+g.add_edge(1, 3)
+g.add_edge(1, 4)
+g.add_edge(2, 3)
+g.add_edge(3, 4)
 
-            for neighbor in self.graph[node]:
-                if not visited[neighbor]:
-                    queue.append(neighbor)
-                    visited[neighbor] = True
-
-# Test the BFS algorithm
-if __name__ == '__main__':
-    g = Graph()
-
-    # Add edges to the graph
-    g.add_edge(0, 1)
-    g.add_edge(0, 2)
-    g.add_edge(1, 2)
-    g.add_edge(2, 0)
-    g.add_edge(2, 3)
-    g.add_edge(3, 3)
-
-    print("BFS traversal starting from vertex 2:")
-    g.bfs(2)
+g.print_graph()
